@@ -21,7 +21,7 @@ Repositório de pré-visualização (**GitHub Pages**: `https://davgonca.github.
 
 ## Ficheiros incluídos
 - `index.html` — Índice principal para a Direção (atalhos diretos para os 4 modos da maquete 3D, página leve QR e arquivo em pausa)
-- `nova-sede/` — **Maquete 3D de estudo da nova sede** (Parque da Quinta da Carreira): onze versões (`#v1` a `#v11`, com V8 já com as 18 janelas completas, V9 noite de Natal, V10 Madeira 267 m² e V11 Madeira 150 m²) sobre a planta de implantação e o levantamento topográfico da CMC, com relevo e árvores do parque. Inclui **4 modos de apresentação** por URL (`?modo=completo`, `?modo=cmc`, `?modo=equipa`, `?modo=familias`), **visita guiada**, **troca instantânea** de versão, **estudo solar** (`10h` / `15h` / `18h`), **sobreposição do limite CMC de 150 m²**, captura **PNG**, ecrã inteiro, bússola e **gaveta mobile**. Sem dependências externas e com `noindex`. Endereço: `/nova-sede/`.
+- `nova-sede/` — **Maquete 3D de estudo da nova sede** (Parque da Quinta da Carreira): onze versões (`#v1` a `#v11`, com V8 já com as 18 janelas completas, V9 noite de Natal, V10 Madeira 267 m² e V11 Madeira 150 m²) sobre a planta de implantação e o levantamento topográfico da CMC, com relevo e árvores do parque. Arquitetura modular com CSP estrita (`index.html` ~6 KB, `nova-sede.css`, `assets/*.webp`, `data/layouts.json`, `data/terrain.json`, `js/three-engine.js`, `js/app.js`), **4 modos de apresentação** (`?modo=completo`, `?modo=cmc`, `?modo=equipa`, `?modo=familias` e `?passo=N`), **visita guiada**, **troca instantânea**, **estudo solar** (`10h` / `15h` / `18h`), **limite CMC 150 m²**, **captura PNG anotada** (com etiquetas de salas, bússola e legenda técnica), navegação orbital por teclado, ecrã inteiro e **gaveta mobile** com alvos ≥ 44 px. Sem dependências externas e com `noindex`. Endereço: `/nova-sede/`.
 - `conhecer/` — **Página única leve (QR)** para visitas às escolas e perfil das redes sociais (< 60 KB em telemóvel, zero pedidos externos, CSP estrita): seletor **idade → secção** (reutilizando `roteiro/js/idades.js` e `js/agr-data.js`), **«Este sábado»** hora a hora, mensagem pronta a enviar por email sem guardar dados, FAQ e folha de impressão A4. Endereço: `/conhecer/`.
 - `portal-publico.html` (Opção 1), `proposta-campo.html` (2), `proposta-expedicao.html` (3), `proposta-institucional.html` (4), `proposta-caderno.html` (5) — propostas arquivadas do Portal Público (Google Sites · `escutismo.pt`)
 - `area-gestao.html` — Protótipo arquivado da Área de Gestão de Animadores (Google Apps Script; na plataforma final a entrada é por código, ver desenho). **É uma maquete:** os perfis são simulados no navegador; o controlo de acesso real é feito no servidor
@@ -44,7 +44,7 @@ Repositório de pré-visualização (**GitHub Pages**: `https://davgonca.github.
 ```bash
 npm ci                      # uma vez
 npm run lint:html           # validação de HTML (raiz + nova-sede + conhecer + 3 demonstrações)
-npm run test:nova-sede      # maquete 3D: privacidade, regressão V8, V1–V11, 4 modos, sol, mobile, impressão, axe
+npm run test:nova-sede      # maquete 3D: CSP, modularidade, regressão V8/V10/Clã/Famílias, V1–V11, teclado, PNG, mobile >= 44px, axe
 npm run test:conhecer       # página leve QR: peso <= 100 KB, CSP, idades, cartões, mailto, FAQ, impressão, axe
 npm run test:demo           # regras da demonstração da plataforma (node:test)
 npm run test:demo-ui        # ecrãs da demonstração base: rotas × pessoas × telemóvel/desktop, axe, CSP, segurança, peso
@@ -60,6 +60,6 @@ A GitHub Action `Qualidade` corre a validação e todos os testes em cada push e
 ## Convenções
 - **Cores:** usar sempre classes semânticas (`bg-cne-green-dark`) ou `var(--cne-green-dark)`. Nunca hex nas páginas. Para uma cor nova, acrescentar o token a `tokens.css` e documentá-lo no `DESIGN.md`.
 - **Novos estilos:** escrever no `css/<página>.css` (ou na pasta da sub-página). O `styles.css` é um subconjunto de utilitários sem configuração de build; evitar editá-lo à mão.
-- **Sem `style="…"` nem scripts inline** (a CSP bloqueia, exceto o ficheiro autónomo `nova-sede/index.html`). Para valores dinâmicos usar `el.style.x = …` no JS.
+- **Sem `style="…"` nem scripts inline** (a CSP bloqueia em todas as páginas, incluindo `nova-sede/` e `conhecer/`). Para valores dinâmicos usar `el.style.x = …` no JS.
 - **Dados das secções:** alterar em `js/agr-data.js`, não em cada página.
 - **Imagens:** gerar variantes de 480/960 px e usar `srcset` + `sizes`.
