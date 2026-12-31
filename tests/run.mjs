@@ -126,7 +126,7 @@ for (const p of PAGES) {
     if (href === '#') continue;
     if (href.startsWith('#')) { if (!ids.has(href.slice(1))) fail(p, `âncora ${href} sem destino`); continue; }
     if (/^(https?:|mailto:|tel:|data:)/.test(href)) continue;
-    const file = href.split('#')[0].replace(/^\.\//, '');
+    const file = href.split(/[?#]/)[0].replace(/^\.\//, '');
     if (file) {
       const alvo = join(ROOT, file);
       // uma ligação para uma pasta só funciona se a pasta tiver index.html

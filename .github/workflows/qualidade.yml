@@ -24,6 +24,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Testes (consola, acessibilidade, teclado, impressão, peso, links)
         run: npm test
+      - name: Maquete 3D da nova sede (V1–V11, modos, estudo solar, mobile, acessibilidade)
+        run: npm run test:nova-sede
+      - name: Página leve QR para escolas e redes sociais
+        run: npm run test:conhecer
       - name: Demonstração da plataforma — regras (node:test)
         run: npm run test:demo
       - name: Demonstração da plataforma — ecrãs, acessibilidade e segurança

@@ -40,11 +40,11 @@ export function startServer() {
   }));
 }
 
-export async function launch() {
-  try { return await chromium.launch(); }
+export async function launch({ args: extraArgs = [] } = {}) {
+  try { return await chromium.launch({ args: extraArgs }); }
   catch {
     const candidates = [process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, '/opt/pw-browsers/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean);
     const executablePath = candidates.find(p => existsSync(p));
-    return await chromium.launch({ executablePath, args: ['--no-sandbox'] });
+    return await chromium.launch({ executablePath, args: ['--no-sandbox', ...extraArgs] });
   }
 }
